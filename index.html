@@ -51,6 +51,9 @@
   --display-tracking: -0.03em;
   --display-tracking-xl: -0.04em;
 }
+  .nav__studio{font-size:15px;font-weight:500;color:var(--ink,#0b0c0e);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:text-decoration-color .2s;margin-right:18px;white-space:nowrap}
+  .nav__studio:hover{text-decoration-color:currentColor}
+  @media (max-width:1023px){.nav__studio{display:none}}
 </style>
 <link rel="stylesheet" href="/assets/ui/base.css">
 <link rel="stylesheet" href="/assets/moments/counter-rolls/moment.css">
@@ -213,6 +216,7 @@
       <div class="nav__item"><a class="nav__link" href="#questions">Questions</a></div>
     </nav>
     <div class="nav__actions">
+      <a class="nav__studio" href="http://127.0.0.1:3457/" title="L’app Clipora doit être lancée sur ton ordinateur">Ouvrir le Studio</a>
       <a class="btn btn--primary" href="#sortie">Être prévenu de la sortie</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
