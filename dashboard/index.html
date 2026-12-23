@@ -141,6 +141,7 @@
   .msg a { color: var(--p-accent); }
   @media (max-width: 760px) { .studio { grid-template-columns: 1fr; } .dclip { max-width: 280px; justify-self: center; width: 100%; } .studio select { width: 100%; } }
 </style>
+<link rel="stylesheet" href="/assets/clipora.css">
 </head>
 <body>
 <header class="nav nav--centre">
@@ -155,7 +156,7 @@
       <div class="nav__item"><a class="nav__link" href="/telecharger/">Télécharger</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="nav__studio" href="http://127.0.0.1:3457/" title="L’app Clipora doit être lancée sur ton ordinateur">Ouvrir le Studio</a>
+      <a class="nav__studio" href="https://studio.clipora.website/">Ouvrir le Studio</a>
       <a class="btn btn--primary" href="/#sortie">Être prévenu de la sortie</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
@@ -164,8 +165,8 @@
   </div>
 </header>
 <main id="top">
-<div class="wrap doc-head"><h1>Le tableau de bord de Clipora</h1><div class="lead"><p>Voici à quoi ressemble Clipora Studio. Dans l'app, chaque clip prêt arrive ici : tu le regardes, tu modifies sa légende, tu choisis qui peut le voir, les interactions et la mention de contenu commercial, puis tu le publies sur <b>ton propre compte TikTok</b>, seulement quand tu cliques sur « Publier ».</p><p>Cette page est un aperçu : rien n'est publié depuis le site. Le vrai tableau de bord tourne sur ton ordinateur, avec l'app Clipora lancée.</p></div>
-<p class="btn-row"><a class="btn btn--primary" href="/telecharger/">Télécharger l'app</a><a class="btn btn--secondary" href="http://127.0.0.1:3457/">Ouvrir Clipora sur mon ordinateur</a></p></div>
+<div class="wrap doc-head"><h1>Le tableau de bord de Clipora</h1><div class="lead"><p>Voici à quoi ressemble Clipora Studio. Dans l'app, chaque clip prêt arrive ici : tu le regardes, tu modifies sa légende, tu choisis qui peut le voir, les interactions et la mention de contenu commercial, puis tu le publies sur <b>ton propre compte TikTok</b>, seulement quand tu cliques sur « Publier ».</p><p>Cette page est un aperçu : rien n'est publié depuis le site. Le vrai Studio s'ouvre en ligne, sur ordinateur ou téléphone, avec un compte sur invitation.</p></div>
+<p class="btn-row"><a class="btn btn--primary" href="/telecharger/">Télécharger l'app</a><a class="btn btn--secondary" href="https://studio.clipora.website/">Ouvrir le Studio</a></p></div>
 <div class="wrap"><div class="studio">
   <div class="dclip" role="img" aria-label="Aperçu du clip"><p class="dclip__hook"><span>LE MOMENT OÙ TOUT BASCULE</span></p><span class="dclip__play" aria-hidden="true">▶</span><p class="dclip__sub">« …et là, personne ne s'y attendait »</p></div>
   <form id="f1" data-id="1" data-toolong="0" onsubmit="return false" onchange="update(1)">
@@ -200,7 +201,7 @@ Clip de @createur · vidéo complète sur sa chaîne
   <div class="wrap">
     <div class="closing__cta close--word">
       <div class="section-head--split">
-        <div><h2 id="close-h">Clippe tes campagnes avec Clipora</h2><p class="t-lead">Gratuit avec l'IA locale, sur ton PC Windows.</p></div>
+        <div><h2 id="close-h">Clippe tes campagnes avec Clipora</h2><p class="t-lead">Tu relis chaque clip, sur ordinateur ou sur téléphone.</p></div>
         <a class="btn btn--primary" href="/#sortie">Être prévenu de la sortie<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
       <p class="close__word" aria-hidden="true">Clipora</p>
@@ -246,8 +247,9 @@ function update(id){
     b.title = missing ? "Indique si ton contenu fait la promotion de toi-même, d'un tiers, ou des deux." : '';
   });
 }
-async function send(id, action){ document.getElementById('m'+id).innerHTML = 'Aperçu : rien n\'est publié depuis le site. Pour publier, <a href="http://127.0.0.1:3457/">ouvre Clipora sur ton ordinateur</a>.'; return;  const f=document.getElementById('f'+id), m=document.getElementById('m'+id); f.querySelectorAll('button').forEach(b=>b.disabled=true); m.textContent = action==='publish' ? 'Publication en cours… (le traitement par TikTok peut prendre quelques minutes)' : 'Enregistrement…'; const data={action, caption:f.caption.value, privacy:f.privacy.value, comment:f.comment.checked, duet:f.duet.checked, stitch:f.stitch.checked, disclose:f.disclose.checked, organic:f.organic.checked, branded:f.branded.checked}; const r=await fetch('/clip/'+id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}); const j=await r.json(); m.innerHTML=j.message; if(!j.ok) update(id); }
+async function send(id, action){ document.getElementById('m'+id).innerHTML = 'Aperçu : rien n\'est publié depuis le site. Pour publier, <a href="https://studio.clipora.website/">ouvre le Studio</a>.'; return;  const f=document.getElementById('f'+id), m=document.getElementById('m'+id); f.querySelectorAll('button').forEach(b=>b.disabled=true); m.textContent = action==='publish' ? 'Publication en cours… (le traitement par TikTok peut prendre quelques minutes)' : 'Enregistrement…'; const data={action, caption:f.caption.value, privacy:f.privacy.value, comment:f.comment.checked, duet:f.duet.checked, stitch:f.stitch.checked, disclose:f.disclose.checked, organic:f.organic.checked, branded:f.branded.checked}; const r=await fetch('/clip/'+id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}); const j=await r.json(); m.innerHTML=j.message; if(!j.ok) update(id); }
 document.querySelectorAll('form[data-id]').forEach(f=>update(f.dataset.id));
 </script>
+<script type="module" src="/assets/clipora.js"></script>
 </body>
 </html>
