@@ -1,5 +1,5 @@
 /* Clipora : dernière couche de style, chargée après clipora.css.
-   Police du système, fonds blanc et gris clair, titres gras centrés, verre réservé au menu. */
+   Police du système, fond bleuté, titres gras centrés, verre réservé au menu. */
 :root {
   --p-bg: #fff; --p-surface: #f5f5f7; --p-ink: #1d1d1f; --p-muted: #63636a;
   --p-inv-bg: #000; --p-inv-surface: #1c1c1e; --p-inv-ink: #f5f5f7; --p-inv-muted: #a1a1a6; --p-inv-accent: #f5f5f7; --p-inv-accent-ink: #1d1d1f;
@@ -192,3 +192,16 @@ main > .wrap:has(> .lang) ~ div .wrap.doc-head { margin-top: 0; }
 @media (prefers-reduced-transparency: reduce) { .nav__bar::before { background: #fff; } }
 @media (prefers-contrast: more) { :root { --p-muted: #3a3a3f; --trait: #86868b; } .nav__bar::before { background: #fff; border-color: #1d1d1f; } }
 @media (max-width: 639px) { .nav__actions .btn { padding-inline: 13px; font-size: 13px; } .nav__bar.wrap { gap: 10px; padding-inline: 14px 6px; } }
+
+/* fond bleuté : il reste derrière toute la page, les sections le laissent voir et les cartes sont blanches */
+body { background: #eef0f3; }
+body::before { display: block; }
+:is(#studio, #etapes, #regles, #questions, #sortie) { background: none !important; }
+.scene { background: rgb(255 255 255 / .5); }
+.demo { background: rgb(255 255 255 / .5); }
+#etapes .card { background: #fff !important; }
+#etapes .mini { background: #f1f3f8 !important; }
+.prose.faq .qa { background: #fff; }
+.card-doc, .studio { background: #fff !important; }
+#questions .qs__item { border-bottom-color: #cdd3df !important; }
+@media (max-width: 1023px) { .nav.is-open .nav__links { background: #eef0f3; } }
