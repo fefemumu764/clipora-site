@@ -23,15 +23,12 @@
 <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
-<meta name="theme-color" content="#eef0f3">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://clipora.website/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Clipora", "alternateName": ["Clipora App"], "url": "https://clipora.website/"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Clipora", "url": "https://clipora.website/", "logo": "https://clipora.website/icon-192.png", "email": "contact@clipora.website"}</script>
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/system.css">
 <link rel="stylesheet" href="/assets/ui/cards.css">
 <link rel="stylesheet" href="/assets/motion/motion.css">
@@ -200,6 +197,7 @@
   .rev__list small { color: var(--u-muted); font-size: 13px; }
 </style>
 <link rel="stylesheet" href="/assets/clipora.css">
+<link rel="stylesheet" href="/assets/apple.css">
 </head>
 <body>
 <!-- type: software
@@ -227,15 +225,19 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--split bg-field" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
-        <h1 id="hero-h">Logiciel de clipping pour TikTok</h1>
-        <p class="hero__lead">Clipora lit les règles de ta campagne Clip.farm, repère les moments les plus revus et monte des clips 9:16 sous-titrés. Tu relis chaque clip, il le publie sur ton compte.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="#sortie">Être prévenu de la sortie<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#studio">Voir le Studio</a></div>
-      </div>
-      <div class="hero__media frame--lit span-6 start-7">
-        <div class="hero-stage ui" role="img" aria-label="Un clip vertical sous-titré à côté des réglages de publication TikTok : visibilité, commentaires, duo et contenu commercial">
+  <section class="ap-hero" aria-labelledby="hero-h">
+    <div class="wrap">
+      <h1 id="hero-h">Logiciel de clipping pour TikTok</h1>
+      <p class="ap-hero__lead">Clipora lit les règles de ta campagne Clip.farm, repère les moments les plus revus et monte des clips sous-titrés. Tu relis chaque clip, il le publie sur ton compte.</p>
+      <div class="btn-row"><a class="btn btn--primary" href="#sortie">Être prévenu de la sortie<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#studio">Voir le Studio</a></div>
+      <div class="scene ui" role="img" aria-label="La campagne à gauche, le clip vertical sous-titré au centre, ses réglages de publication TikTok à droite">
+        <div class="scene__carte">
+          <h2>Nouveau single</h2>
+          <div class="post__row"><span>Vidéos sources</span><span>3 autorisées</span></div>
+          <div class="post__row"><span>Mention</span><span>@createur</span></div>
+          <div class="post__row"><span>Durée</span><span>15 à 60 s</span></div>
+          <div class="post__row"><span>Passage gardé</span><span>18:42 à 19:06</span></div>
+        </div>
           <div class="clip">
             <div class="clip__scene"></div><div class="clip__mic"></div>
             <p class="clip__hook"><span>Il a quitté son CDI</span><br><span>à 42 ans</span></p>
@@ -248,22 +250,15 @@
               <span><svg viewBox="0 0 24 24"><path d="M14 5l7 7-7 7v-4c-5 0-8 1.5-10 5 1-6 4-10 10-10z"/></svg>12</span>
             </div>
           </div>
-          <div class="post">
-            <p class="post__label">Légende</p>
-            <p class="post__cap">Il a tout lâché pour la musique #podcast #reconversion @createur</p>
-            <div class="post__row"><span>Qui peut voir</span><span class="sel">Tout le monde ▾</span></div>
-            <div class="post__row"><span>Commentaires</span><span class="sw sw--on"></span></div>
-            <div class="post__row"><span>Duo et collage</span><span class="sw sw--on"></span></div>
-            <div class="post__row"><span>Contenu commercial</span><span class="sw sw--on"></span></div>
-            <span class="post__btn">Valider pour 19 h 00</span>
-          </div>
-        </div>
-        <div class="ly-float ly-float--tr">
-          <div class="ly-float__row"><span class="ly-live">Clip.farm</span><span>8 h 01</span></div>
-          <div class="ly-float__title">Clip 132 soumis à la campagne</div>
+        <div class="scene__carte">
+          <h2>Publier sur TikTok</h2>
+          <div class="post__row"><span>Qui peut voir</span><span class="sel">Tout le monde ▾</span></div>
+          <div class="post__row"><span>Commentaires</span><span class="sw sw--on"></span></div>
+          <div class="post__row"><span>Contenu commercial</span><span class="sw sw--on"></span></div>
+          <span class="post__btn">Valider pour 19 h 00</span>
         </div>
       </div>
-    </div></div>
+    </div>
   </section>
 
   <section class="section" id="studio" aria-labelledby="studio-h">
@@ -405,12 +400,12 @@
     <div class="wrap">
       <div class="grid">
         <div class="span-5"><div class="section-head"><h2 id="questions-h">Questions sur Clipora</h2></div></div>
-        <div class="faq span-7 start-6" style="grid-column: 7 / -1">
-          <div class="faq__item"><h3>Clipora a-t-il le droit de clipper ces vidéos ?</h3><p>Clipora ne clippe que les vidéos des campagnes où le créateur autorise le clipping. Chaque clip le crédite et renvoie vers la vidéo complète.</p></div>
-          <div class="faq__item"><h3>Clipora publie-t-il sans moi ?</h3><p>Non. Un clip n'est publié qu'après ta relecture dans le Studio, avec la visibilité et les interactions que tu as choisies.</p></div>
-          <div class="faq__item"><h3>Clipora publie-t-il quand mon PC est éteint ?</h3><p>Oui. Les clips validés partent depuis le serveur de Clipora, qui les soumet aussi à Clip.farm.</p></div>
-          <div class="faq__item"><h3>Faut-il un PC pour Clipora ?</h3><p>Pas pour relire et planifier : le Studio s'ouvre dans ton navigateur, même sur téléphone. Pour créer des clips depuis YouTube, il faut un PC sous Windows 10 ou 11 avec 16 Go de mémoire.</p></div>
-          <div class="faq__item"><h3>Qui paie les clips publiés avec Clipora ?</h3><p>Par la plateforme de la campagne. Clipora y soumet chaque clip publié et affiche tes gains estimés.</p></div>
+        <div class="qs">
+          <details class="qs__item" open><summary><h3>Clipora a-t-il le droit de clipper ces vidéos ?</h3></summary><p>Clipora ne clippe que les vidéos des campagnes où le créateur autorise le clipping. Chaque clip le crédite et renvoie vers la vidéo complète.</p></details>
+          <details class="qs__item"><summary><h3>Clipora publie-t-il sans moi ?</h3></summary><p>Non. Un clip n'est publié qu'après ta relecture dans le Studio, avec la visibilité et les interactions que tu as choisies.</p></details>
+          <details class="qs__item"><summary><h3>Clipora publie-t-il quand mon PC est éteint ?</h3></summary><p>Oui. Les clips validés partent depuis le serveur de Clipora, qui les soumet aussi à Clip.farm.</p></details>
+          <details class="qs__item"><summary><h3>Faut-il un PC pour Clipora ?</h3></summary><p>Pas pour relire et planifier : le Studio s'ouvre dans ton navigateur, même sur téléphone. Pour créer des clips depuis YouTube, il faut un PC sous Windows 10 ou 11 avec 16 Go de mémoire.</p></details>
+          <details class="qs__item"><summary><h3>Qui paie les clips publiés avec Clipora ?</h3></summary><p>La plateforme de la campagne. Clipora y soumet chaque clip publié et affiche tes gains estimés.</p></details>
         </div>
       </div>
     </div>
